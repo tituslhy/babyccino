@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Titus · Milo Babyccino</title>
+<style>
+  :root{
+    --cream:#fbf5ec; --foam:#fffdf9; --milo:#6b4a2f; --milo-soft:#a47c55;
+    --ink:#2e2118; --muted:#8a7562; --line:#eadfce; --green:#2f7d4f; --warn:#b4532a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:20px 16px 48px}
+  .wrap{max-width:560px;margin:0 auto}
+  header{text-align:center;padding:12px 0 20px}
+  .cup{font-size:56px;line-height:1}
+  .brand{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--milo-soft);margin-top:8px;font-weight:600}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:30px;margin:4px 0 6px;color:var(--milo)}
+  .tag{color:var(--muted);font-size:15px}
+  .card{background:var(--foam);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(107,74,47,.06)}
+  h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--milo-soft);margin-bottom:12px}
+  .serv{display:flex;align-items:center;justify-content:space-between}
+  .stepper{display:flex;align-items:center;gap:14px}
+  .stepper button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--cream);font-size:20px;color:var(--milo);cursor:pointer}
+  .stepper button:active{transform:scale(.94)}
+  #servings{font-size:22px;font-weight:700;min-width:24px;text-align:center}
+  ul.ing{list-style:none}
+  ul.ing li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  ul.ing li:last-child{border-bottom:0}
+  .amt{font-weight:700;color:var(--milo);white-space:nowrap}
+  .warn{background:#fff4ec;border:1px solid #f1d3bf;border-radius:14px;padding:12px 14px;color:var(--warn);font-size:14.5px;margin-bottom:16px}
+  .warn b{display:block;margin-bottom:2px}
+  ol.steps{list-style:none;counter-reset:s}
+  ol.steps li{counter-increment:s;display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  ol.steps li:last-child{border-bottom:0}
+  ol.steps li::before{content:counter(s);flex:0 0 30px;height:30px;border-radius:50%;background:var(--milo);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+  ol.steps li.done::before{content:"✓";background:var(--green)}
+  ol.steps li.done .body{opacity:.45;text-decoration:line-through}
+  .title{font-weight:700;margin-bottom:2px}
+  .timer{margin-top:8px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--cream);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--milo);cursor:pointer;font-weight:600}
+  .timer.running{background:var(--milo);color:#fff;border-color:var(--milo)}
+  .timer.finished{background:var(--green);color:#fff;border-color:var(--green)}
+  .hint{font-size:13px;color:var(--muted);margin-top:4px}
+  .notes p{margin-bottom:8px;font-size:15px}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="cup">☕</div>
+    <div class="brand">Café Titus · Frother Edition</div>
+    <h1>Milo Babyccino</h1>
+    <p class="tag">Hot-froth jug does the work. Cold Milo base makes it kid-safe.</p>
+  </header>
+
+  <div class="warn"><b>🌡️ Kid-safe rule</b>Hot-froth jugs heat milk to around 60–65°C. Always cool it with the cold Milo base and do the wrist test before serving. It should feel warm like bath water, not hot.</div>
+
+  <div class="card">
+    <div class="serv">
+      <h2 style="margin:0">Servings</h2>
+      <div class="stepper">
+        <button id="minus" aria-label="Fewer servings">−</button>
+        <span id="servings">2</span>
+        <button id="plus" aria-label="More servings">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Ingredients</h2>
+    <ul class="ing" id="ing"></ul>
+  </div>
+
+  <div class="card">
+    <h2>Steps</h2>
+    <p class="hint">Tap a step to tick it off. Tap a timer to start it.</p>
+    <ol class="steps" id="steps"></ol>
+  </div>
+
+  <div class="card notes">
+    <h2>Barista notes</h2>
+    <p>🥛 <b>Full-cream milk</b> froths best, thanks to its protein and fat.</p>
+    <p>📏 <b>Don't overfill.</b> Stay at or below the jug's froth line, or the foam escapes like Claire at bath time.</p>
+    <p>❄️ <b>Cold-froth button?</b> If your frother has one, use cold foam on top and you can skip most of the cooling.</p>
+    <p>⚠️ Keep the jug away from the counter edge while it's running and while it's hot.</p>
+  </div>
+
+  <footer>Café Titus · no queue · free babyccinos · barista occasionally smacked on the butt by customers ⭐ 4.8</footer>
+</div>
+
+<script>
+  const BASE = 2;
+  const ingredients = [
+    {name:"Cold full-cream milk, for the frother", amt:150, unit:"ml"},
+    {name:"Cold full-cream milk, for the cups", amt:60, unit:"ml"},
+    {name:"Milo powder, for mixing in", amt:2, unit:"tsp"},
+    {name:"Milo powder, for dusting on top", amt:0.5, unit:"tsp"}
+  ];
+  const steps = [
+    {t:"Load the frother", d:"Pour the frother milk straight from the fridge into the jug, no higher than the froth line. Choose the hot-froth setting and start it.", timer:90},
+    {t:"Make the Milo base", d:"While it runs, split the cup milk between small cups and stir the mixing Milo into each until there are no lumps."},
+    {t:"Pour the hot milk in", d:"Hold the foam back with a spoon and pour the hot liquid milk into each cup over the Milo base. Stir."},
+    {t:"Crown with foam", d:"Spoon a big cap of foam on top of each cup."},
+    {t:"Dust", d:"Sprinkle the dusting Milo over the foam through a small tea strainer. Let the kids do it and accept the artistic consequences."},
+    {t:"Cool and wrist test", d:"Let the cups stand, then put a few drops on the inside of your wrist. Warm like bath water? Serve. Still hot? Add a splash of cold milk or wait a bit longer.", timer:120}
+  ];
+
+  let servings = BASE;
+  const fmt = n => {
+    const r = Math.round(n*4)/4;
+    const whole = Math.floor(r), frac = r - whole;
+    const f = {0:"",0.25:"¼",0.5:"½",0.75:"¾"}[frac];
+    return (whole ? whole : (f ? "" : "0")) + f;
+  };
+  function renderIng(){
+    document.getElementById("servings").textContent = servings;
+    document.getElementById("ing").innerHTML = ingredients.map(i=>{
+      const a = i.amt*servings/BASE;
+      const shown = i.unit==="ml" ? Math.round(a) : fmt(a);
+      return `<li><span>${i.name}</span><span class="amt">${shown} ${i.unit}</span></li>`;
+    }).join("");
+  }
+  document.getElementById("minus").onclick = ()=>{ if(servings>1){servings--;renderIng();} };
+  document.getElementById("plus").onclick  = ()=>{ if(servings<6){servings++;renderIng();} };
+
+  const mmss = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+  const list = document.getElementById("steps");
+  steps.forEach(s=>{
+    const li = document.createElement("li");
+    li.innerHTML = `<div class="body"><div class="title">${s.t}</div><div>${s.d}</div></div>`;
+    if(s.timer){
+      const b = document.createElement("button");
+      b.className="timer"; b.textContent=`⏱ ${mmss(s.timer)}`;
+      let left=s.timer, iv=null;
+      b.onclick = e=>{
+        e.stopPropagation();
+        if(iv){clearInterval(iv);iv=null;left=s.timer;b.className="timer";b.textContent=`⏱ ${mmss(left)}`;return;}
+        b.className="timer running";
+        iv=setInterval(()=>{
+          left--; b.textContent=`⏱ ${mmss(left)}`;
+          if(left<=0){clearInterval(iv);iv=null;left=s.timer;b.className="timer finished";b.textContent="✅ Done! Tap to reset";
+            try{navigator.vibrate&&navigator.vibrate([200,100,200]);}catch(_){}}
+        },1000);
+      };
+      li.querySelector(".body").appendChild(b);
+    }
+    li.onclick = ()=> li.classList.toggle("done");
+    list.appendChild(li);
+  });
+  renderIng();
+</script>
+</body>
+</html>
