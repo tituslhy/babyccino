@@ -92,17 +92,16 @@
 <script>
   const BASE = 2;
   const ingredients = [
-    {name:"Cold full-cream milk, for the frother", amt:150, unit:"ml"},
-    {name:"Cold full-cream milk, for the cups", amt:60, unit:"ml"},
-    {name:"Milo powder, for mixing in", amt:2, unit:"tsp"},
-    {name:"Milo powder, for dusting on top", amt:0.5, unit:"tsp"}
+    {name:"Cold full-cream milk, for the frother (fill to the jug's froth line)", amt:150, unit:"ml"},
+    {name:"Cold full-cream milk, for the cups (about 2 tbsp per cup)", amt:60, unit:"ml"},
+    {name:"Milo 3-in-1 sachet (keep a pinch back for dusting)", amt:1, unit:"sachet"}
   ];
   const steps = [
     {t:"Load the frother", d:"Pour the frother milk straight from the fridge into the jug, no higher than the froth line. Choose the hot-froth setting and start it.", timer:90},
-    {t:"Make the Milo base", d:"While it runs, split the cup milk between small cups and stir the mixing Milo into each until there are no lumps."},
+    {t:"Make the Milo base", d:"While it runs, tear open the sachet and pinch a little aside for dusting. Split the rest between the cups (about half a sachet each), add the cold cup milk, and stir until there are no lumps. It's 3-in-1, so it's already sweet: no extra sugar."},
     {t:"Pour the hot milk in", d:"Hold the foam back with a spoon and pour the hot liquid milk into each cup over the Milo base. Stir."},
     {t:"Crown with foam", d:"Spoon a big cap of foam on top of each cup."},
-    {t:"Dust", d:"Sprinkle the dusting Milo over the foam through a small tea strainer. Let the kids do it and accept the artistic consequences."},
+    {t:"Dust", d:"Sprinkle the pinch of Milo you kept aside over the foam, through a small tea strainer if you have one. Let the kids do it and accept the artistic consequences."},
     {t:"Cool and wrist test", d:"Let the cups stand, then put a few drops on the inside of your wrist. Warm like bath water? Serve. Still hot? Add a splash of cold milk or wait a bit longer.", timer:120}
   ];
 
@@ -118,7 +117,8 @@
     document.getElementById("ing").innerHTML = ingredients.map(i=>{
       const a = i.amt*servings/BASE;
       const shown = i.unit==="ml" ? Math.round(a) : fmt(a);
-      return `<li><span>${i.name}</span><span class="amt">${shown} ${i.unit}</span></li>`;
+      const unit = i.unit==="sachet" && a>1 ? "sachets" : i.unit;
+      return `<li><span>${i.name}</span><span class="amt">${shown} ${unit}</span></li>`;
     }).join("");
   }
   document.getElementById("minus").onclick = ()=>{ if(servings>1){servings--;renderIng();} };
